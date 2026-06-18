@@ -2,7 +2,7 @@
 // Deploy at workers.cloudflare.com – set ANTHROPIC_API_KEY as a secret
 
 const ALLOWED_ORIGINS = [
-  'https://jamosk.github.io',
+  'https://jamien-liston.github.io',
   'http://localhost:8000',
   'http://127.0.0.1:5500'
 ];
