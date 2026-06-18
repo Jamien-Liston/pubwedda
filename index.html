@@ -1,747 +1,899 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-AU">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#1a1410">
-<title>Pubwedda</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --paper: #f3ece0;
-    --paper-deep: #e8dec9;
-    --ink: #1a1410;
-    --ink-soft: #4a3d33;
-    --accent: #b8401f;
-    --accent-deep: #8a2e15;
-    --gold: #b08838;
-    --rule: #1a1410;
-  }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1a1410" />
+    <title>Pubwedda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #f3ece0;
+        --paper-deep: #e8dec9;
+        --ink: #1a1410;
+        --ink-soft: #4a3d33;
+        --accent: #b8401f;
+        --accent-deep: #8a2e15;
+        --gold: #b08838;
+        --rule: #1a1410;
+      }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
-  html, body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: 'Fraunces', Georgia, serif;
-    font-optical-sizing: auto;
-    min-height: 100vh;
-    -webkit-font-smoothing: antialiased;
-  }
+      html,
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Fraunces", Georgia, serif;
+        font-optical-sizing: auto;
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+      }
 
-  body {
-    background-image:
-      radial-gradient(circle at 20% 30%, rgba(176, 136, 56, 0.06) 0%, transparent 50%),
-      radial-gradient(circle at 80% 70%, rgba(184, 64, 31, 0.04) 0%, transparent 50%);
-    background-attachment: fixed;
-    transition: background-color 1s ease;
-  }
+      body {
+        background-image:
+          radial-gradient(
+            circle at 20% 30%,
+            rgba(176, 136, 56, 0.06) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 70%,
+            rgba(184, 64, 31, 0.04) 0%,
+            transparent 50%
+          );
+        background-attachment: fixed;
+        transition: background-color 1s ease;
+      }
 
-  /* Seasonal colour washes — soft, subtle */
-  body.season-summer {
-    background-color: #f4ecda;
-    background-image:
-      radial-gradient(circle at 20% 30%, rgba(232, 175, 80, 0.10) 0%, transparent 55%),
-      radial-gradient(circle at 80% 70%, rgba(217, 110, 60, 0.07) 0%, transparent 55%);
-  }
-  body.season-autumn {
-    background-color: #f0e5d0;
-    background-image:
-      radial-gradient(circle at 20% 30%, rgba(184, 88, 30, 0.10) 0%, transparent 55%),
-      radial-gradient(circle at 80% 70%, rgba(140, 68, 22, 0.08) 0%, transparent 55%);
-  }
-  body.season-winter {
-    background-color: #ece4d4;
-    background-image:
-      radial-gradient(circle at 20% 30%, rgba(80, 90, 110, 0.08) 0%, transparent 55%),
-      radial-gradient(circle at 80% 70%, rgba(120, 80, 60, 0.06) 0%, transparent 55%);
-  }
-  body.season-spring {
-    background-color: #f1ecda;
-    background-image:
-      radial-gradient(circle at 20% 30%, rgba(140, 170, 90, 0.08) 0%, transparent 55%),
-      radial-gradient(circle at 80% 70%, rgba(200, 140, 100, 0.06) 0%, transparent 55%);
-  }
+      /* Seasonal colour washes — soft, subtle */
+      body.season-summer {
+        background-color: #f4ecda;
+        background-image:
+          radial-gradient(
+            circle at 20% 30%,
+            rgba(232, 175, 80, 0.1) 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            circle at 80% 70%,
+            rgba(217, 110, 60, 0.07) 0%,
+            transparent 55%
+          );
+      }
+      body.season-autumn {
+        background-color: #f0e5d0;
+        background-image:
+          radial-gradient(
+            circle at 20% 30%,
+            rgba(184, 88, 30, 0.1) 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            circle at 80% 70%,
+            rgba(140, 68, 22, 0.08) 0%,
+            transparent 55%
+          );
+      }
+      body.season-winter {
+        background-color: #ece4d4;
+        background-image:
+          radial-gradient(
+            circle at 20% 30%,
+            rgba(80, 90, 110, 0.08) 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            circle at 80% 70%,
+            rgba(120, 80, 60, 0.06) 0%,
+            transparent 55%
+          );
+      }
+      body.season-spring {
+        background-color: #f1ecda;
+        background-image:
+          radial-gradient(
+            circle at 20% 30%,
+            rgba(140, 170, 90, 0.08) 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            circle at 80% 70%,
+            rgba(200, 140, 100, 0.06) 0%,
+            transparent 55%
+          );
+      }
 
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.06 0 0 0 0.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-    opacity: 0.35;
-    pointer-events: none;
-    z-index: 1;
-    mix-blend-mode: multiply;
-  }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.06 0 0 0 0.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+        opacity: 0.35;
+        pointer-events: none;
+        z-index: 1;
+        mix-blend-mode: multiply;
+      }
 
-  .app { position: relative; z-index: 2; }
+      .app {
+        position: relative;
+        z-index: 2;
+      }
 
-  /* GATE */
-  .gate {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 2rem;
-    text-align: center;
-  }
+      /* GATE */
+      .gate {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem;
+        text-align: center;
+      }
 
-  .gate-mark {
-    font-family: 'Fraunces', serif;
-    font-weight: 800;
-    font-size: clamp(3rem, 14vw, 6rem);
-    letter-spacing: -0.03em;
-    line-height: 0.9;
-    font-style: italic;
-    margin-bottom: 0.5rem;
-  }
+      .gate-mark {
+        font-family: "Fraunces", serif;
+        font-weight: 800;
+        font-size: clamp(3rem, 14vw, 6rem);
+        letter-spacing: -0.03em;
+        line-height: 0.9;
+        font-style: italic;
+        margin-bottom: 0.5rem;
+      }
 
-  .gate-sub {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.3em;
-    color: var(--ink-soft);
-    margin-bottom: 3rem;
-  }
+      .gate-sub {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.3em;
+        color: var(--ink-soft);
+        margin-bottom: 3rem;
+      }
 
-  .gate-form {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    width: 100%;
-    max-width: 320px;
-  }
+      .gate-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        width: 100%;
+        max-width: 320px;
+      }
 
-  .gate-input {
-    background: transparent;
-    border: none;
-    border-bottom: 2px solid var(--ink);
-    padding: 0.75rem 0;
-    font-family: 'Fraunces', serif;
-    font-size: 1.25rem;
-    color: var(--ink);
-    text-align: center;
-    letter-spacing: 0.05em;
-    outline: none;
-  }
+      .gate-input {
+        background: transparent;
+        border: none;
+        border-bottom: 2px solid var(--ink);
+        padding: 0.75rem 0;
+        font-family: "Fraunces", serif;
+        font-size: 1.25rem;
+        color: var(--ink);
+        text-align: center;
+        letter-spacing: 0.05em;
+        outline: none;
+      }
 
-  .gate-input:focus {
-    border-bottom-color: var(--accent);
-  }
+      .gate-input:focus {
+        border-bottom-color: var(--accent);
+      }
 
-  .gate-btn {
-    background: var(--ink);
-    color: var(--paper);
-    border: none;
-    padding: 1rem;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.25em;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
+      .gate-btn {
+        background: var(--ink);
+        color: var(--paper);
+        border: none;
+        padding: 1rem;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.25em;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
 
-  .gate-btn:hover { background: var(--accent); }
+      .gate-btn:hover {
+        background: var(--accent);
+      }
 
-  .gate-error {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    color: var(--accent);
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    height: 1rem;
-    margin-top: 0.5rem;
-  }
+      .gate-error {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        height: 1rem;
+        margin-top: 0.5rem;
+      }
 
-  /* MAIN APP */
-  .main {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 2rem 1.5rem 4rem;
-    min-height: 100vh;
-  }
+      /* MAIN APP */
+      .main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 2rem 1.5rem 4rem;
+        min-height: 100vh;
+      }
 
-  .masthead {
-    border-bottom: 3px double var(--ink);
-    padding-bottom: 1.25rem;
-    margin-bottom: 2rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    flex-wrap: wrap;
-    gap: 1rem;
-  }
+      .masthead {
+        border-bottom: 3px double var(--ink);
+        padding-bottom: 1.25rem;
+        margin-bottom: 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
 
-  .masthead-title {
-    font-weight: 800;
-    font-style: italic;
-    font-size: clamp(2.5rem, 8vw, 4rem);
-    letter-spacing: -0.03em;
-    line-height: 0.85;
-  }
+      .masthead-title {
+        font-weight: 800;
+        font-style: italic;
+        font-size: clamp(2.5rem, 8vw, 4rem);
+        letter-spacing: -0.03em;
+        line-height: 0.85;
+      }
 
-  .masthead-meta {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    color: var(--ink-soft);
-    text-align: right;
-  }
+      .masthead-meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--ink-soft);
+        text-align: right;
+      }
 
-  .masthead-meta div + div { margin-top: 0.25rem; }
+      .masthead-meta div + div {
+        margin-top: 0.25rem;
+      }
 
-  /* WEATHER STRIP */
-  .strip {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0;
-    border: 1px solid var(--ink);
-    margin-bottom: 2.5rem;
-    background: var(--paper-deep);
-  }
+      /* WEATHER STRIP */
+      .strip {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0;
+        border: 1px solid var(--ink);
+        margin-bottom: 2.5rem;
+        background: var(--paper-deep);
+      }
 
-  .strip-cell {
-    padding: 0.85rem 0.75rem;
-    text-align: center;
-    border-right: 1px solid var(--ink);
-  }
+      .strip-cell {
+        padding: 0.85rem 0.75rem;
+        text-align: center;
+        border-right: 1px solid var(--ink);
+      }
 
-  .strip-cell:last-child { border-right: none; }
+      .strip-cell:last-child {
+        border-right: none;
+      }
 
-  .strip-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.55rem;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    color: var(--ink-soft);
-    margin-bottom: 0.25rem;
-  }
+      .strip-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.55rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--ink-soft);
+        margin-bottom: 0.25rem;
+      }
 
-  .strip-value {
-    font-family: 'Fraunces', serif;
-    font-weight: 600;
-    font-size: 1.1rem;
-    line-height: 1;
-  }
+      .strip-value {
+        font-family: "Fraunces", serif;
+        font-weight: 600;
+        font-size: 1.1rem;
+        line-height: 1;
+      }
 
-  /* DISPATCH (main copy) */
-  .dispatch-label {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 1rem;
-  }
+      /* DISPATCH (main copy) */
+      .dispatch-label {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+      }
 
-  .dispatch-label-text {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    letter-spacing: 0.3em;
-    color: var(--accent);
-  }
+      .dispatch-label-text {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        letter-spacing: 0.3em;
+        color: var(--accent);
+      }
 
-  .dispatch-label-line {
-    flex: 1;
-    height: 1px;
-    background: var(--ink);
-  }
+      .dispatch-label-line {
+        flex: 1;
+        height: 1px;
+        background: var(--ink);
+      }
 
-  .dispatch {
-    font-family: 'Fraunces', serif;
-    font-size: 1.2rem;
-    line-height: 1.5;
-    margin-bottom: 2.5rem;
-    font-weight: 400;
-    letter-spacing: -0.005em;
-  }
+      .dispatch {
+        font-family: "Fraunces", serif;
+        font-size: 1.2rem;
+        line-height: 1.5;
+        margin-bottom: 2.5rem;
+        font-weight: 400;
+        letter-spacing: -0.005em;
+      }
 
-  .dispatch::first-letter {
-    font-size: 4rem;
-    float: left;
-    line-height: 0.85;
-    margin: 0.15rem 0.5rem 0 0;
-    font-weight: 800;
-    color: var(--accent);
-    font-style: italic;
-  }
+      .dispatch::first-letter {
+        font-size: 4rem;
+        float: left;
+        line-height: 0.85;
+        margin: 0.15rem 0.5rem 0 0;
+        font-weight: 800;
+        color: var(--accent);
+        font-style: italic;
+      }
 
-  /* DRINK CARDS */
-  .drinks-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    letter-spacing: 0.3em;
-    color: var(--ink-soft);
-    margin-bottom: 1rem;
-    text-align: center;
-  }
+      /* DRINK CARDS */
+      .drinks-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        letter-spacing: 0.3em;
+        color: var(--ink-soft);
+        margin-bottom: 1rem;
+        text-align: center;
+      }
 
-  .cards {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    margin-bottom: 2.5rem;
-  }
+      .cards {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        margin-bottom: 2.5rem;
+      }
 
-  @media (min-width: 600px) {
-    .cards { grid-template-columns: repeat(3, 1fr); }
-  }
+      @media (min-width: 600px) {
+        .cards {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
 
-  .card {
-    background: var(--paper-deep);
-    border: 1px solid var(--ink);
-    padding: 1.25rem;
-    position: relative;
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
+      .card {
+        background: var(--paper-deep);
+        border: 1px solid var(--ink);
+        padding: 1.25rem;
+        position: relative;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
 
-  .card::before {
-    content: '';
-    position: absolute;
-    inset: 4px;
-    border: 1px solid var(--ink);
-    pointer-events: none;
-    opacity: 0.3;
-  }
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 4px;
+        border: 1px solid var(--ink);
+        pointer-events: none;
+        opacity: 0.3;
+      }
 
-  .card:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 4px 4px 0 var(--ink);
-  }
+      .card:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 4px 4px 0 var(--ink);
+      }
 
-  .card-kind {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.6rem;
-    text-transform: uppercase;
-    letter-spacing: 0.3em;
-    color: var(--accent);
-    margin-bottom: 0.5rem;
-  }
+      .card-kind {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.6rem;
+        text-transform: uppercase;
+        letter-spacing: 0.3em;
+        color: var(--accent);
+        margin-bottom: 0.5rem;
+      }
 
-  .card-name {
-    font-family: 'Fraunces', serif;
-    font-weight: 600;
-    font-style: italic;
-    font-size: 1.15rem;
-    line-height: 1.15;
-    margin-bottom: 0.5rem;
-  }
+      .card-name {
+        font-family: "Fraunces", serif;
+        font-weight: 600;
+        font-style: italic;
+        font-size: 1.15rem;
+        line-height: 1.15;
+        margin-bottom: 0.5rem;
+      }
 
-  .card-note {
-    font-size: 0.85rem;
-    line-height: 1.4;
-    color: var(--ink-soft);
-  }
+      .card-note {
+        font-size: 0.85rem;
+        line-height: 1.4;
+        color: var(--ink-soft);
+      }
 
-  /* VERDICT */
-  .verdict {
-    border-top: 3px double var(--ink);
-    border-bottom: 3px double var(--ink);
-    padding: 1.5rem 0;
-    margin-bottom: 2rem;
-    text-align: center;
-  }
+      /* VERDICT */
+      .verdict {
+        border-top: 3px double var(--ink);
+        border-bottom: 3px double var(--ink);
+        padding: 1.5rem 0;
+        margin-bottom: 2rem;
+        text-align: center;
+      }
 
-  .verdict-score {
-    font-family: 'Fraunces', serif;
-    font-weight: 800;
-    font-style: italic;
-    font-size: 4rem;
-    line-height: 1;
-    color: var(--accent);
-    letter-spacing: -0.03em;
-  }
+      .verdict-score {
+        font-family: "Fraunces", serif;
+        font-weight: 800;
+        font-style: italic;
+        font-size: 4rem;
+        line-height: 1;
+        color: var(--accent);
+        letter-spacing: -0.03em;
+      }
 
-  .verdict-of-ten {
-    font-family: 'Fraunces', serif;
-    font-size: 1.5rem;
-    color: var(--ink-soft);
-    font-style: italic;
-  }
+      .verdict-of-ten {
+        font-family: "Fraunces", serif;
+        font-size: 1.5rem;
+        color: var(--ink-soft);
+        font-style: italic;
+      }
 
-  .verdict-blurb {
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    font-size: 1rem;
-    margin-top: 0.5rem;
-    color: var(--ink-soft);
-  }
+      .verdict-blurb {
+        font-family: "Fraunces", serif;
+        font-style: italic;
+        font-size: 1rem;
+        margin-top: 0.5rem;
+        color: var(--ink-soft);
+      }
 
-  /* CONTROLS */
-  .controls {
-    display: flex;
-    justify-content: center;
-    margin-top: 2rem;
-  }
+      /* CONTROLS */
+      .controls {
+        display: flex;
+        justify-content: center;
+        margin-top: 2rem;
+      }
 
-  .reload {
-    background: var(--ink);
-    color: var(--paper);
-    border: none;
-    padding: 1rem 2rem;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.3em;
-    cursor: pointer;
-    transition: background 0.2s, transform 0.1s;
-  }
+      .reload {
+        background: var(--ink);
+        color: var(--paper);
+        border: none;
+        padding: 1rem 2rem;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.3em;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          transform 0.1s;
+      }
 
-  .reload:hover { background: var(--accent); }
-  .reload:active { transform: scale(0.97); }
-  .reload:disabled { opacity: 0.4; cursor: wait; }
+      .reload:hover {
+        background: var(--accent);
+      }
+      .reload:active {
+        transform: scale(0.97);
+      }
+      .reload:disabled {
+        opacity: 0.4;
+        cursor: wait;
+      }
 
-  /* LOADING / STATES */
-  .loading {
-    text-align: center;
-    padding: 3rem 1rem;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.3em;
-    color: var(--ink-soft);
-  }
+      /* LOADING / STATES */
+      .loading {
+        text-align: center;
+        padding: 3rem 1rem;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.3em;
+        color: var(--ink-soft);
+      }
 
-  .loading-dot {
-    display: inline-block;
-    animation: pulse 1.4s infinite;
-  }
+      .loading-dot {
+        display: inline-block;
+        animation: pulse 1.4s infinite;
+      }
 
-  .loading-dot:nth-child(2) { animation-delay: 0.2s; }
-  .loading-dot:nth-child(3) { animation-delay: 0.4s; }
+      .loading-dot:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .loading-dot:nth-child(3) {
+        animation-delay: 0.4s;
+      }
 
-  @keyframes pulse {
-    0%, 60%, 100% { opacity: 0.2; }
-    30% { opacity: 1; }
-  }
+      @keyframes pulse {
+        0%,
+        60%,
+        100% {
+          opacity: 0.2;
+        }
+        30% {
+          opacity: 1;
+        }
+      }
 
-  .error-state {
-    background: var(--paper-deep);
-    border: 1px solid var(--accent);
-    padding: 1.5rem;
-    margin-bottom: 2rem;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
-    color: var(--accent-deep);
-    line-height: 1.5;
-  }
+      .error-state {
+        background: var(--paper-deep);
+        border: 1px solid var(--accent);
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.75rem;
+        color: var(--accent-deep);
+        line-height: 1.5;
+      }
 
-  .skeleton {
-    background: linear-gradient(90deg, var(--paper-deep) 25%, #ddd2bb 50%, var(--paper-deep) 75%);
-    background-size: 200% 100%;
-    animation: shimmer 1.5s infinite;
-    height: 1.5rem;
-    margin-bottom: 0.5rem;
-  }
+      .skeleton {
+        background: linear-gradient(
+          90deg,
+          var(--paper-deep) 25%,
+          #ddd2bb 50%,
+          var(--paper-deep) 75%
+        );
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+        height: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
 
-  @keyframes shimmer {
-    0% { background-position: 200% 0; }
-    100% { background-position: -200% 0; }
-  }
+      @keyframes shimmer {
+        0% {
+          background-position: 200% 0;
+        }
+        100% {
+          background-position: -200% 0;
+        }
+      }
 
-  /* FOOTER */
-  .colophon {
-    text-align: center;
-    margin-top: 3rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--ink);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.6rem;
-    text-transform: uppercase;
-    letter-spacing: 0.3em;
-    color: var(--ink-soft);
-  }
+      /* FOOTER */
+      .colophon {
+        text-align: center;
+        margin-top: 3rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--ink);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.6rem;
+        text-transform: uppercase;
+        letter-spacing: 0.3em;
+        color: var(--ink-soft);
+      }
 
-  .colophon a {
-    color: var(--ink-soft);
-    text-decoration: none;
-    cursor: pointer;
-  }
+      .colophon a {
+        color: var(--ink-soft);
+        text-decoration: none;
+        cursor: pointer;
+      }
 
-  .colophon a:hover { color: var(--accent); }
+      .colophon a:hover {
+        color: var(--accent);
+      }
 
-  /* STAGGERED REVEAL */
-  .reveal {
-    opacity: 0;
-    transform: translateY(8px);
-    animation: rise 0.6s ease-out forwards;
-  }
+      /* STAGGERED REVEAL */
+      .reveal {
+        opacity: 0;
+        transform: translateY(8px);
+        animation: rise 0.6s ease-out forwards;
+      }
 
-  .reveal:nth-child(1) { animation-delay: 0.05s; }
-  .reveal:nth-child(2) { animation-delay: 0.15s; }
-  .reveal:nth-child(3) { animation-delay: 0.25s; }
-  .reveal:nth-child(4) { animation-delay: 0.35s; }
-  .reveal:nth-child(5) { animation-delay: 0.45s; }
+      .reveal:nth-child(1) {
+        animation-delay: 0.05s;
+      }
+      .reveal:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      .reveal:nth-child(3) {
+        animation-delay: 0.25s;
+      }
+      .reveal:nth-child(4) {
+        animation-delay: 0.35s;
+      }
+      .reveal:nth-child(5) {
+        animation-delay: 0.45s;
+      }
 
-  @keyframes rise {
-    to { opacity: 1; transform: translateY(0); }
-  }
-</style>
-</head>
-<body>
-<div class="app">
+      @keyframes rise {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <!-- GATE -->
+      <section id="gate" class="gate">
+        <div class="gate-mark">Pubwedda</div>
+        <div class="gate-sub">a private pub atmospherics journal</div>
+        <div class="gate-form">
+          <input
+            id="gateInput"
+            class="gate-input"
+            type="password"
+            placeholder="passphrase"
+            autocomplete="off"
+            autofocus
+          />
+          <button id="gateBtn" class="gate-btn">Enter</button>
+          <div id="gateError" class="gate-error"></div>
+        </div>
+      </section>
 
-<!-- GATE -->
-<section id="gate" class="gate">
-  <div class="gate-mark">Pubwedda</div>
-  <div class="gate-sub">a private pub atmospherics journal</div>
-  <div class="gate-form">
-    <input id="gateInput" class="gate-input" type="password" placeholder="passphrase" autocomplete="off" autofocus>
-    <button id="gateBtn" class="gate-btn">Enter</button>
-    <div id="gateError" class="gate-error"></div>
-  </div>
-</section>
+      <!-- MAIN -->
+      <main id="main" class="main" style="display: none">
+        <header class="masthead">
+          <div class="masthead-title">Pubwedda</div>
+          <div class="masthead-meta">
+            <div id="metaDate">—</div>
+            <div id="metaSuburb">locating…</div>
+            <div id="metaSession">—</div>
+          </div>
+        </header>
 
-<!-- MAIN -->
-<main id="main" class="main" style="display:none;">
-  <header class="masthead">
-    <div class="masthead-title">Pubwedda</div>
-    <div class="masthead-meta">
-      <div id="metaDate">—</div>
-      <div id="metaSuburb">locating…</div>
-      <div id="metaSession">—</div>
+        <div id="content"></div>
+
+        <div class="controls">
+          <button id="reloadBtn" class="reload">Reissue Dispatch</button>
+        </div>
+
+        <div class="colophon">
+          Pubwedda v0.1 · <a id="logoutLink">Sign Out</a>
+        </div>
+      </main>
     </div>
-  </header>
 
-  <div id="content"></div>
+    <script>
+      // ============ CONFIG ============
+      const PASSPHRASE = "Pubceiling";
+      const PROXY_URL = "https://pubwedda-proxy.jamienliston.workers.dev";
+      const MODEL = "claude-sonnet-4-5"; // swap to 'claude-haiku-4-5-20251001' to trial Haiku
 
-  <div class="controls">
-    <button id="reloadBtn" class="reload">Reissue Dispatch</button>
-  </div>
+      // ============ GATE ============
+      const gate = document.getElementById("gate");
+      const main = document.getElementById("main");
+      const gateInput = document.getElementById("gateInput");
+      const gateBtn = document.getElementById("gateBtn");
+      const gateError = document.getElementById("gateError");
 
-  <div class="colophon">
-    Pubwedda v0.1 · <a id="logoutLink">Sign Out</a>
-  </div>
-</main>
+      function checkGate() {
+        if (localStorage.getItem("pubwedda_unlocked") === "yes") {
+          enterApp();
+        }
+      }
 
-</div>
+      function tryUnlock() {
+        if (gateInput.value === PASSPHRASE) {
+          localStorage.setItem("pubwedda_unlocked", "yes");
+          enterApp();
+        } else {
+          gateError.textContent = "wrong passphrase";
+          gateInput.value = "";
+          setTimeout(() => (gateError.textContent = ""), 2000);
+        }
+      }
 
-<script>
-  // ============ CONFIG ============
-  const PASSPHRASE = 'Pubceiling';
-  const PROXY_URL = 'https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev';
-  const MODEL = 'claude-sonnet-4-5'; // swap to 'claude-haiku-4-5-20251001' to trial Haiku
+      gateBtn.addEventListener("click", tryUnlock);
+      gateInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") tryUnlock();
+      });
 
-  // ============ GATE ============
-  const gate = document.getElementById('gate');
-  const main = document.getElementById('main');
-  const gateInput = document.getElementById('gateInput');
-  const gateBtn = document.getElementById('gateBtn');
-  const gateError = document.getElementById('gateError');
+      document.getElementById("logoutLink").addEventListener("click", () => {
+        localStorage.removeItem("pubwedda_unlocked");
+        localStorage.removeItem("pubwedda_location");
+        location.reload();
+      });
 
-  function checkGate() {
-    if (localStorage.getItem('pubwedda_unlocked') === 'yes') {
-      enterApp();
-    }
-  }
+      function enterApp() {
+        gate.style.display = "none";
+        main.style.display = "block";
+        initApp();
+      }
 
-  function tryUnlock() {
-    if (gateInput.value === PASSPHRASE) {
-      localStorage.setItem('pubwedda_unlocked', 'yes');
-      enterApp();
-    } else {
-      gateError.textContent = 'wrong passphrase';
-      gateInput.value = '';
-      setTimeout(() => gateError.textContent = '', 2000);
-    }
-  }
+      // ============ APP ============
+      const content = document.getElementById("content");
+      const reloadBtn = document.getElementById("reloadBtn");
+      const metaDate = document.getElementById("metaDate");
+      const metaSuburb = document.getElementById("metaSuburb");
 
-  gateBtn.addEventListener('click', tryUnlock);
-  gateInput.addEventListener('keydown', e => { if (e.key === 'Enter') tryUnlock(); });
+      reloadBtn.addEventListener("click", () => generateDispatch(true));
 
-  document.getElementById('logoutLink').addEventListener('click', () => {
-    localStorage.removeItem('pubwedda_unlocked');
-    localStorage.removeItem('pubwedda_location');
-    location.reload();
-  });
+      async function initApp() {
+        const now = new Date();
+        metaDate.textContent = now
+          .toLocaleDateString("en-AU", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+          })
+          .toUpperCase();
 
-  function enterApp() {
-    gate.style.display = 'none';
-    main.style.display = 'block';
-    initApp();
-  }
+        // Show session and season as a small contextual line
+        const sessionLabels = {
+          morning: "morning sitting",
+          lunch: "lunch session",
+          afternoon: "afternoon pint",
+          happy_hour: "happy hour",
+          night: "night session",
+        };
+        document.getElementById("metaSession").textContent =
+          `${sessionLabels[getSession()]} · ${getSeason()}`;
 
-  // ============ APP ============
-  const content = document.getElementById('content');
-  const reloadBtn = document.getElementById('reloadBtn');
-  const metaDate = document.getElementById('metaDate');
-  const metaSuburb = document.getElementById('metaSuburb');
+        await generateDispatch(false);
+      }
 
-  reloadBtn.addEventListener('click', () => generateDispatch(true));
+      // ============ LOCATION ============
+      function getStoredLocation() {
+        const raw = localStorage.getItem("pubwedda_location");
+        if (!raw) return null;
+        try {
+          return JSON.parse(raw);
+        } catch {
+          return null;
+        }
+      }
 
-  async function initApp() {
-    const now = new Date();
-    metaDate.textContent = now.toLocaleDateString('en-AU', {
-      weekday: 'long', day: 'numeric', month: 'long'
-    }).toUpperCase();
+      function getLocation() {
+        return new Promise((resolve, reject) => {
+          const stored = getStoredLocation();
+          if (stored) return resolve(stored);
 
-    // Show session and season as a small contextual line
-    const sessionLabels = {
-      morning: 'morning sitting',
-      lunch: 'lunch session',
-      afternoon: 'afternoon pint',
-      happy_hour: 'happy hour',
-      night: 'night session'
-    };
-    document.getElementById('metaSession').textContent =
-      `${sessionLabels[getSession()]} · ${getSeason()}`;
+          if (!navigator.geolocation)
+            return reject(new Error("No geolocation"));
 
-    await generateDispatch(false);
-  }
-
-  // ============ LOCATION ============
-  function getStoredLocation() {
-    const raw = localStorage.getItem('pubwedda_location');
-    if (!raw) return null;
-    try { return JSON.parse(raw); } catch { return null; }
-  }
-
-  function getLocation() {
-    return new Promise((resolve, reject) => {
-      const stored = getStoredLocation();
-      if (stored) return resolve(stored);
-
-      if (!navigator.geolocation) return reject(new Error('No geolocation'));
-
-      navigator.geolocation.getCurrentPosition(
-        async (pos) => {
-          const coords = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-          const suburb = await reverseGeocode(coords.lat, coords.lon);
-          const loc = { ...coords, suburb };
-          localStorage.setItem('pubwedda_location', JSON.stringify(loc));
-          resolve(loc);
-        },
-        (err) => reject(err),
-        { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 }
-      );
-    });
-  }
-
-  async function reverseGeocode(lat, lon) {
-    try {
-      const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=14`);
-      const data = await res.json();
-      const a = data.address || {};
-      return a.suburb || a.neighbourhood || a.village || a.town || a.city_district || a.city || 'Unknown';
-    } catch {
-      return 'Unknown';
-    }
-  }
-
-  // ============ WEATHER ============
-  async function getWeather(lat, lon) {
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
-      `&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,is_day` +
-      `&hourly=temperature_2m,precipitation_probability,weather_code` +
-      `&timezone=auto&forecast_days=1`;
-    const res = await fetch(url);
-    if (!res.ok) throw new Error('Weather fetch failed');
-    return await res.json();
-  }
-
-  // WMO weather codes -> human description
-  const WMO = {
-    0: 'clear', 1: 'mostly clear', 2: 'partly cloudy', 3: 'overcast',
-    45: 'foggy', 48: 'rime fog',
-    51: 'light drizzle', 53: 'drizzle', 55: 'heavy drizzle',
-    61: 'light rain', 63: 'rain', 65: 'heavy rain',
-    66: 'freezing rain', 67: 'heavy freezing rain',
-    71: 'light snow', 73: 'snow', 75: 'heavy snow',
-    77: 'snow grains',
-    80: 'rain showers', 81: 'heavy rain showers', 82: 'violent rain showers',
-    85: 'snow showers', 86: 'heavy snow showers',
-    95: 'thunderstorms', 96: 'thunderstorms with hail', 99: 'severe thunderstorms'
-  };
-
-  function summariseWeather(w) {
-    const c = w.current;
-    const code = c.weather_code;
-    const desc = WMO[code] || 'unsettled';
-
-    // Look ahead at next hours
-    const nowHr = new Date(c.time).getHours();
-    const hourly = w.hourly;
-    const upcoming = [];
-    for (let i = 0; i < 12; i++) {
-      const idx = hourly.time.findIndex(t => new Date(t).getHours() === (nowHr + i) % 24);
-      if (idx >= 0) {
-        upcoming.push({
-          hour: (nowHr + i) % 24,
-          temp: hourly.temperature_2m[idx],
-          rainProb: hourly.precipitation_probability[idx],
-          code: hourly.weather_code[idx]
+          navigator.geolocation.getCurrentPosition(
+            async (pos) => {
+              const coords = {
+                lat: pos.coords.latitude,
+                lon: pos.coords.longitude,
+              };
+              const suburb = await reverseGeocode(coords.lat, coords.lon);
+              const loc = { ...coords, suburb };
+              localStorage.setItem("pubwedda_location", JSON.stringify(loc));
+              resolve(loc);
+            },
+            (err) => reject(err),
+            { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 },
+          );
         });
       }
-    }
 
-    const eveningRain = upcoming
-      .filter(u => u.hour >= 17 && u.hour <= 23)
-      .find(u => u.rainProb >= 50);
+      async function reverseGeocode(lat, lon) {
+        try {
+          const res = await fetch(
+            `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=14`,
+          );
+          const data = await res.json();
+          const a = data.address || {};
+          return (
+            a.suburb ||
+            a.neighbourhood ||
+            a.village ||
+            a.town ||
+            a.city_district ||
+            a.city ||
+            "Unknown"
+          );
+        } catch {
+          return "Unknown";
+        }
+      }
 
-    return {
-      tempC: Math.round(c.temperature_2m),
-      feelsC: Math.round(c.apparent_temperature),
-      desc,
-      humidity: c.relative_humidity_2m,
-      windKmh: Math.round(c.wind_speed_10m),
-      isDay: c.is_day === 1,
-      eveningRain: !!eveningRain,
-      eveningRainHour: eveningRain ? eveningRain.hour : null,
-      upcoming
-    };
-  }
+      // ============ WEATHER ============
+      async function getWeather(lat, lon) {
+        const url =
+          `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
+          `&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,is_day` +
+          `&hourly=temperature_2m,precipitation_probability,weather_code` +
+          `&timezone=auto&forecast_days=1`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("Weather fetch failed");
+        return await res.json();
+      }
 
-  // ============ SEASON & SESSION ============
-  function getSeason() {
-    // Australian seasons (Southern Hemisphere)
-    const m = new Date().getMonth() + 1; // 1-12
-    if (m === 12 || m === 1 || m === 2) return 'summer';
-    if (m >= 3 && m <= 5) return 'autumn';
-    if (m >= 6 && m <= 8) return 'winter';
-    return 'spring';
-  }
+      // WMO weather codes -> human description
+      const WMO = {
+        0: "clear",
+        1: "mostly clear",
+        2: "partly cloudy",
+        3: "overcast",
+        45: "foggy",
+        48: "rime fog",
+        51: "light drizzle",
+        53: "drizzle",
+        55: "heavy drizzle",
+        61: "light rain",
+        63: "rain",
+        65: "heavy rain",
+        66: "freezing rain",
+        67: "heavy freezing rain",
+        71: "light snow",
+        73: "snow",
+        75: "heavy snow",
+        77: "snow grains",
+        80: "rain showers",
+        81: "heavy rain showers",
+        82: "violent rain showers",
+        85: "snow showers",
+        86: "heavy snow showers",
+        95: "thunderstorms",
+        96: "thunderstorms with hail",
+        99: "severe thunderstorms",
+      };
 
-  function getSession() {
-    const h = new Date().getHours();
-    if (h < 11) return 'morning';        // pre-11am — scallywag territory
-    if (h < 14) return 'lunch';          // 11–2 — lunch session
-    if (h < 17) return 'afternoon';      // 2–5 — quiet afternoon pint
-    if (h < 20) return 'happy_hour';     // 5–8 — knockoff drinks
-    return 'night';                      // 8pm+ — proper night out
-  }
+      function summariseWeather(w) {
+        const c = w.current;
+        const code = c.weather_code;
+        const desc = WMO[code] || "unsettled";
 
-  // ============ CLAUDE CALL ============
-  async function generateContent(weather, suburb) {
-    const eveningHint = weather.eveningRain
-      ? `Rain looks likely from around ${weather.eveningRainHour}:00.`
-      : 'No serious rain forecast for the evening.';
+        // Look ahead at next hours
+        const nowHr = new Date(c.time).getHours();
+        const hourly = w.hourly;
+        const upcoming = [];
+        for (let i = 0; i < 12; i++) {
+          const idx = hourly.time.findIndex(
+            (t) => new Date(t).getHours() === (nowHr + i) % 24,
+          );
+          if (idx >= 0) {
+            upcoming.push({
+              hour: (nowHr + i) % 24,
+              temp: hourly.temperature_2m[idx],
+              rainProb: hourly.precipitation_probability[idx],
+              code: hourly.weather_code[idx],
+            });
+          }
+        }
 
-    const session = getSession();
-    const season = getSeason();
-    const hour = new Date().getHours();
+        const eveningRain = upcoming
+          .filter((u) => u.hour >= 17 && u.hour <= 23)
+          .find((u) => u.rainProb >= 50);
 
-    const sessionGuide = {
-      morning: `MORNING SESSION (before 11am) — the user is asking about a drink before lunch. This is mildly ridiculous and you should acknowledge it warmly. Call them a scallywag, a reprobate, a degenerate, an absolute menace — pick one, vary it. Recommend genuine morning-appropriate drinks: a Bloody Mary, an Espresso Martini, a Mimosa, a cold lager with breakfast, an Aperol Spritz if it's warm. The dispatch should lean into the cheek of pre-noon drinking. Keep it affectionate, not scolding.`,
-      lunch: `LUNCH SESSION (11am–2pm) — civilised midday drinks. Long lunch energy. Drinks should suit food: a crisp lager, a glass of riesling or chardonnay, a Negroni, a martini if you're feeling formal. Tone is leisurely.`,
-      afternoon: `AFTERNOON SESSION (2pm–5pm) — quiet pint territory. The 3pm beer in the sun. Drinks lean session-y and uncomplicated: a pale ale, a chilled red, a spritz. Tone is unhurried, slightly indulgent.`,
-      happy_hour: `HAPPY HOUR (5pm–8pm) — knockoff drinks, the proper pub-going window. The dispatch should feel like the day is opening up. Drinks can be more interesting: an IPA, a structured red, a classic cocktail like an Old Fashioned or Negroni.`,
-      night: `NIGHT SESSION (8pm+) — proper night out. Drinks are bigger, more serious, more nocturnal. A stout, an amaro, a barrel-aged cocktail, a heavier red. The dispatch is darker, more atmospheric.`
-    };
+        return {
+          tempC: Math.round(c.temperature_2m),
+          feelsC: Math.round(c.apparent_temperature),
+          desc,
+          humidity: c.relative_humidity_2m,
+          windKmh: Math.round(c.wind_speed_10m),
+          isDay: c.is_day === 1,
+          eveningRain: !!eveningRain,
+          eveningRainHour: eveningRain ? eveningRain.hour : null,
+          upcoming,
+        };
+      }
 
-    const seasonGuide = {
-      summer: `SUMMER (Dec–Feb) — even cool days carry summer's expectation. 15°C in summer feels disappointing, like a let-down. Hot days demand cold light drinks — pilsners, vermentino, palomas, gin and tonics. Mention beer gardens, late sunsets.`,
-      autumn: `AUTUMN (Mar–May) — golden hour atmosphere, leaves turning, that particular Melbourne autumn melancholy. 15°C in autumn feels mellow and right. Drinks shift toward amber: pale ales, dry rieslings, gamays, Aperol giving way to Campari.`,
-      winter: `WINTER (Jun–Aug) — short days, early dark, the front-bar fireplace season. 15°C in winter feels almost mild, a reprieve. Drinks lean heavier: stouts, porters, shiraz, hot toddies, whisky-based cocktails. Mention dim interiors, candle light.`,
-      spring: `SPRING (Sep–Nov) — uncertain weather, sudden warmth, beer gardens reopening. 15°C in spring feels promising, on the way up. Drinks brighten: session ales, pinot, sauv blanc, gin-based cocktails, spritzes returning.`
-    };
+      // ============ SEASON & SESSION ============
+      function getSeason() {
+        // Australian seasons (Southern Hemisphere)
+        const m = new Date().getMonth() + 1; // 1-12
+        if (m === 12 || m === 1 || m === 2) return "summer";
+        if (m >= 3 && m <= 5) return "autumn";
+        if (m >= 6 && m <= 8) return "winter";
+        return "spring";
+      }
 
-    const prompt = `You are Pubwedda — a Melbourne-leaning, dryly affectionate "pub atmospherics journalist". You write a single editorial dispatch for someone deciding whether to head out for a drink, given the weather, season, time of day, and their suburb.
+      function getSession() {
+        const h = new Date().getHours();
+        if (h < 11) return "morning"; // pre-11am — scallywag territory
+        if (h < 14) return "lunch"; // 11–2 — lunch session
+        if (h < 17) return "afternoon"; // 2–5 — quiet afternoon pint
+        if (h < 20) return "happy_hour"; // 5–8 — knockoff drinks
+        return "night"; // 8pm+ — proper night out
+      }
+
+      // ============ CLAUDE CALL ============
+      async function generateContent(weather, suburb) {
+        const eveningHint = weather.eveningRain
+          ? `Rain looks likely from around ${weather.eveningRainHour}:00.`
+          : "No serious rain forecast for the evening.";
+
+        const session = getSession();
+        const season = getSeason();
+        const hour = new Date().getHours();
+
+        const sessionGuide = {
+          morning: `MORNING SESSION (before 11am) — the user is asking about a drink before lunch. This is mildly ridiculous and you should acknowledge it warmly. Call them a scallywag, a reprobate, a degenerate, an absolute menace — pick one, vary it. Recommend genuine morning-appropriate drinks: a Bloody Mary, an Espresso Martini, a Mimosa, a cold lager with breakfast, an Aperol Spritz if it's warm. The dispatch should lean into the cheek of pre-noon drinking. Keep it affectionate, not scolding.`,
+          lunch: `LUNCH SESSION (11am–2pm) — civilised midday drinks. Long lunch energy. Drinks should suit food: a crisp lager, a glass of riesling or chardonnay, a Negroni, a martini if you're feeling formal. Tone is leisurely.`,
+          afternoon: `AFTERNOON SESSION (2pm–5pm) — quiet pint territory. The 3pm beer in the sun. Drinks lean session-y and uncomplicated: a pale ale, a chilled red, a spritz. Tone is unhurried, slightly indulgent.`,
+          happy_hour: `HAPPY HOUR (5pm–8pm) — knockoff drinks, the proper pub-going window. The dispatch should feel like the day is opening up. Drinks can be more interesting: an IPA, a structured red, a classic cocktail like an Old Fashioned or Negroni.`,
+          night: `NIGHT SESSION (8pm+) — proper night out. Drinks are bigger, more serious, more nocturnal. A stout, an amaro, a barrel-aged cocktail, a heavier red. The dispatch is darker, more atmospheric.`,
+        };
+
+        const seasonGuide = {
+          summer: `SUMMER (Dec–Feb) — even cool days carry summer's expectation. 15°C in summer feels disappointing, like a let-down. Hot days demand cold light drinks — pilsners, vermentino, palomas, gin and tonics. Mention beer gardens, late sunsets.`,
+          autumn: `AUTUMN (Mar–May) — golden hour atmosphere, leaves turning, that particular Melbourne autumn melancholy. 15°C in autumn feels mellow and right. Drinks shift toward amber: pale ales, dry rieslings, gamays, Aperol giving way to Campari.`,
+          winter: `WINTER (Jun–Aug) — short days, early dark, the front-bar fireplace season. 15°C in winter feels almost mild, a reprieve. Drinks lean heavier: stouts, porters, shiraz, hot toddies, whisky-based cocktails. Mention dim interiors, candle light.`,
+          spring: `SPRING (Sep–Nov) — uncertain weather, sudden warmth, beer gardens reopening. 15°C in spring feels promising, on the way up. Drinks brighten: session ales, pinot, sauv blanc, gin-based cocktails, spritzes returning.`,
+        };
+
+        const prompt = `You are Pubwedda — a Melbourne-leaning, dryly affectionate "pub atmospherics journalist". You write a single editorial dispatch for someone deciding whether to head out for a drink, given the weather, season, time of day, and their suburb.
 
 Your job: blend weather-report jargon with pub-vernacular. Slightly amused, never twee. Australian English. No marketing hype, no exclamation marks, no clichés like "perfect for".
 
@@ -765,7 +917,7 @@ ${seasonGuide[season]}
 
 INPUTS
 Suburb: ${suburb}
-Time: ${hour}:00 (${session.replace('_', ' ')})
+Time: ${hour}:00 (${session.replace("_", " ")})
 Season: ${season}
 Current temp: ${weather.tempC}°C (feels like ${weather.feelsC}°C)
 Sky: ${weather.desc}
@@ -795,36 +947,41 @@ OUTPUT — return strictly valid JSON, no markdown, no preamble:
   }
 }`;
 
-    const res = await fetch(PROXY_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: MODEL,
-        messages: [{ role: 'user', content: prompt }]
-      })
-    });
+        const res = await fetch(PROXY_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            model: MODEL,
+            messages: [{ role: "user", content: prompt }],
+          }),
+        });
 
-    if (!res.ok) {
-      const errBody = await res.text();
-      throw new Error(`API error: ${res.status} ${errBody}`);
-    }
+        if (!res.ok) {
+          const errBody = await res.text();
+          throw new Error(`API error: ${res.status} ${errBody}`);
+        }
 
-    const data = await res.json();
-    const text = data.content?.[0]?.text || '';
+        const data = await res.json();
+        const text = data.content?.[0]?.text || "";
 
-    // Strip any accidental code fences
-    const clean = text.replace(/```json\s*/g, '').replace(/```\s*/g, '').trim();
+        // Strip any accidental code fences
+        const clean = text
+          .replace(/```json\s*/g, "")
+          .replace(/```\s*/g, "")
+          .trim();
 
-    try {
-      return JSON.parse(clean);
-    } catch (e) {
-      throw new Error('Failed to parse AI response: ' + clean.slice(0, 200));
-    }
-  }
+        try {
+          return JSON.parse(clean);
+        } catch (e) {
+          throw new Error(
+            "Failed to parse AI response: " + clean.slice(0, 200),
+          );
+        }
+      }
 
-  // ============ RENDER ============
-  function renderLoading() {
-    content.innerHTML = `
+      // ============ RENDER ============
+      function renderLoading() {
+        content.innerHTML = `
       <div class="strip">
         <div class="strip-cell"><div class="strip-label">Temp</div><div class="strip-value">—</div></div>
         <div class="strip-cell"><div class="strip-label">Sky</div><div class="strip-value">—</div></div>
@@ -835,22 +992,30 @@ OUTPUT — return strictly valid JSON, no markdown, no preamble:
         Drafting dispatch<span class="loading-dot">.</span><span class="loading-dot">.</span><span class="loading-dot">.</span>
       </div>
     `;
-    reloadBtn.disabled = true;
-  }
+        reloadBtn.disabled = true;
+      }
 
-  function renderError(msg) {
-    content.innerHTML = `<div class="error-state">${escapeHtml(msg)}</div>`;
-    reloadBtn.disabled = false;
-  }
+      function renderError(msg) {
+        content.innerHTML = `<div class="error-state">${escapeHtml(msg)}</div>`;
+        reloadBtn.disabled = false;
+      }
 
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, c => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[c]));
-  }
+      function escapeHtml(s) {
+        return String(s).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      }
 
-  function renderDispatch(weather, ai) {
-    content.innerHTML = `
+      function renderDispatch(weather, ai) {
+        content.innerHTML = `
       <div class="strip reveal">
         <div class="strip-cell">
           <div class="strip-label">Temp</div>
@@ -907,28 +1072,28 @@ OUTPUT — return strictly valid JSON, no markdown, no preamble:
         <div class="verdict-blurb">${escapeHtml(ai.verdict.blurb)}</div>
       </div>
     `;
-    reloadBtn.disabled = false;
-  }
+        reloadBtn.disabled = false;
+      }
 
-  // ============ ORCHESTRATION ============
-  async function generateDispatch(forceFresh) {
-    renderLoading();
-    try {
-      const loc = await getLocation();
-      metaSuburb.textContent = loc.suburb.toUpperCase();
-      const wRaw = await getWeather(loc.lat, loc.lon);
-      const weather = summariseWeather(wRaw);
-      const ai = await generateContent(weather, loc.suburb);
-      renderDispatch(weather, ai);
-    } catch (err) {
-      console.error(err);
-      renderError(err.message || 'Something went wrong. Try again.');
-    }
-  }
+      // ============ ORCHESTRATION ============
+      async function generateDispatch(forceFresh) {
+        renderLoading();
+        try {
+          const loc = await getLocation();
+          metaSuburb.textContent = loc.suburb.toUpperCase();
+          const wRaw = await getWeather(loc.lat, loc.lon);
+          const weather = summariseWeather(wRaw);
+          const ai = await generateContent(weather, loc.suburb);
+          renderDispatch(weather, ai);
+        } catch (err) {
+          console.error(err);
+          renderError(err.message || "Something went wrong. Try again.");
+        }
+      }
 
-  // ============ INIT ============
-  document.body.classList.add(`season-${getSeason()}`);
-  checkGate();
-</script>
-</body>
+      // ============ INIT ============
+      document.body.classList.add(`season-${getSeason()}`);
+      checkGate();
+    </script>
+  </body>
 </html>
