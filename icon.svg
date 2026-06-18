@@ -1,0 +1,48 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="beer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8a020"/>
+      <stop offset="0.55" stop-color="#dd9419"/>
+      <stop offset="1" stop-color="#bf7c14"/>
+    </linearGradient>
+    <clipPath id="round">
+      <rect x="0" y="0" width="1024" height="1024" rx="220" ry="220"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#round)">
+    <!-- background -->
+    <rect x="0" y="0" width="1024" height="1024" fill="#0f1a0f"/>
+
+    <!-- rainbow: six concentric arcs behind the glass, bleeding out the sides -->
+    <g>
+      <path d="M 152 720 A 360 360 0 0 1 872 720 L 848 720 A 336 336 0 0 0 176 720 Z" fill="#e23b2e"/>
+      <path d="M 176 720 A 336 336 0 0 1 848 720 L 824 720 A 312 312 0 0 0 200 720 Z" fill="#f3722c"/>
+      <path d="M 200 720 A 312 312 0 0 1 824 720 L 800 720 A 288 288 0 0 0 224 720 Z" fill="#f8c63a"/>
+      <path d="M 224 720 A 288 288 0 0 1 800 720 L 776 720 A 264 264 0 0 0 248 720 Z" fill="#43aa5a"/>
+      <path d="M 248 720 A 264 264 0 0 1 776 720 L 752 720 A 240 240 0 0 0 272 720 Z" fill="#2a72c4"/>
+      <path d="M 272 720 A 240 240 0 0 1 752 720 L 728 720 A 216 216 0 0 0 296 720 Z" fill="#8a4fbe"/>
+    </g>
+
+    <!-- beer body (classic pint: wider at top, narrower at base) -->
+    <path d="M 340 318
+             L 684 318
+             L 606 802
+             Q 600 830 572 830
+             L 452 830
+             Q 424 830 418 802
+             Z" fill="url(#beer)"/>
+
+    <!-- foam head: thick, irregular, freshly poured -->
+    <path d="M 322 330
+             C 312 290 350 270 376 288
+             C 390 258 430 256 450 280
+             C 470 252 514 252 532 282
+             C 552 254 600 258 616 288
+             C 640 268 688 282 692 314
+             C 708 322 702 346 684 346
+             L 340 346
+             C 324 346 314 340 322 330
+             Z" fill="#f5f0dc"/>
+  </g>
+</svg>
