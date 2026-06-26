@@ -589,7 +589,7 @@
   </div>
 
   <div class="colophon">
-    Pubwedda v0.1 · <a id="logoutLink">Sign Out</a>
+    Pubwedda v0.2 · <a id="logoutLink">Sign Out</a>
   </div>
 </main>
 
@@ -720,7 +720,7 @@
     const res = await fetch(PROXY_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'places', lat, lon, radius: 5000 })
+      body: JSON.stringify({ action: 'places', lat, lon, radius: 2000 })
     });
     if (!res.ok) throw new Error('Venue lookup failed');
     const data = await res.json();
@@ -1061,6 +1061,8 @@ OUTPUT — return strictly valid JSON, no markdown, no preamble:
         <p class="dispatch">${escapeHtml(ai.dispatch)}</p>
       </div>
 
+      <div id="venueSlot" class="reveal">${venueCardHtml(ai.venue)}</div>
+
       <div class="reveal">
         <div class="drinks-label">— Tonight's Recommended Order —</div>
         <div class="cards">
@@ -1081,8 +1083,6 @@ OUTPUT — return strictly valid JSON, no markdown, no preamble:
           </div>
         </div>
       </div>
-
-      <div id="venueSlot" class="reveal">${venueCardHtml(ai.venue)}</div>
 
       <div class="verdict reveal">
         <div>

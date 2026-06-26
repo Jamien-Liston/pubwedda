@@ -104,7 +104,7 @@ async function handlePlaces(body, env, corsHeaders) {
       locationRestriction: {
         circle: {
           center: { latitude: lat, longitude: lon },
-          radius: radius || 5000
+          radius: radius || 2000
         }
       }
     })
